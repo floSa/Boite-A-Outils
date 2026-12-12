@@ -436,6 +436,13 @@ def _tk(modele: str, **kwargs) -> str:
         )
     except (OSError, subprocess.SubprocessError) as e:
         raise ErreurDialogue(f"Le dialogue n'a pas pu s'ouvrir : {e}") from e
+    if resultat.returncode != 0:
+        # Pas d'affichage (conteneur Docker, serveur) ou tkinter absent : sans
+        # cette erreur, le bouton ne ferait rien et aucune saisie ne serait proposée.
+        raise ErreurDialogue(
+            "Aucun dialogue de sélection disponible ici (pas d'écran : conteneur "
+            "ou serveur). Saisis le chemin ci-dessous."
+        )
     return resultat.stdout.strip()
 
 
