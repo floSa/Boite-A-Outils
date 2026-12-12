@@ -1,0 +1,22 @@
+# Contexte de build minimal : le code, pyproject.toml et uv.lock.
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+.env
+.env.*
+.venv
+tools_env
+**/__pycache__
+**/*.py[oc]
+.pytest_cache
+.undo_logs
+*.log
+.renommage_undo.json
+data
+tests
+notebooks_archive
+docs
+consigne.md
+CLAUDE.md
