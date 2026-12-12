@@ -19,3 +19,10 @@ tools_env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Données du conteneur (modèles, caches, fichiers de travail)
+/data/*
+!/data/.gitkeep
+
+# Secrets
+.env

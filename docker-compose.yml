@@ -1,0 +1,18 @@
+# Boîte à outils : `docker compose up -d --build`, puis http://127.0.0.1:8014
+# Variables réglables dans un fichier .env (facultatif) : voir README « Avec Docker ».
+services:
+  app:
+    build: .
+    image: boite-a-outils:local
+    ports:
+      - "${BAO_BIND:-127.0.0.1}:${BAO_PORT:-8014}:8014"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      # Modèles téléchargés, caches, et dossier de travail (data/fichiers).
+      - ${BAO_DATA:-./data}:/app/data
+      # Pour traiter un autre dossier de la machine, l'ajouter ici, par ex. :
+      # - /mnt/nas/musique:/fichiers/musique
+    restart: unless-stopped
+    mem_limit: ${BAO_MEM:-3g}
