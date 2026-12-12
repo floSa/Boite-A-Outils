@@ -19,7 +19,6 @@ flowchart TD
   p["pages/ — 1 page par outil"] -->|chemins + options| t["tools/ — logique pure"]
   t --> ff["ffmpeg embarqué (imageio-ffmpeg)"]
   t <--> fs[("Dossiers locaux")]
-  t -.-> bm["catalogue BM Lyon"]
   t -->|résultat| p
 ```
 
@@ -32,7 +31,6 @@ Détails : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (le COMMENT) et
 
 ```bash
 uv sync                              # installe tout (~60 Mo, sans torch)
-uv run playwright install chromium  # navigateur pour la vérification BM Lyon
 ```
 
 Lancer l'application :
@@ -43,7 +41,10 @@ uv run streamlit run app.py
 
 ## Outils
 
-50 outils, répartis en 9 catégories (calées sur la navigation de `app.py`).
+Les outils **musique** (bibliothèque perso, BM Lyon) ont déménagé dans le dépôt
+Bibliotheque-Musicale (`outils/`), avec toute la musique.
+
+43 outils, répartis en 7 catégories (calées sur la navigation de `app.py`).
 
 | Catégorie | Outils |
 |---|---|
@@ -54,14 +55,9 @@ uv run streamlit run app.py
 | 📁 Fichiers | **Nettoyer les noms** — retire les caractères parasites<br>**Renommer en masse** — motif de renommage global<br>**Renommer depuis un CSV** — table ancien/nouveau nom<br>**Fichiers en double** — détecte les doublons par contenu<br>**Ranger automatiquement** — trie dans des sous-dossiers<br>**Statistiques** — compte et pèse un dossier<br>**Comparer deux dossiers** — diff de contenu<br>**Arborescence → Excel** — exporte la structure des dossiers<br>**HTML → Markdown** — convertit des captures web (SingleFile) |
 | 🔤 Données | **Convertir un tableau** — CSV ↔ Excel ↔ JSON<br>**Nettoyer des lignes** — filtre et déduplique des lignes |
 | 🗣️ Voix & langues | **Lire un texte à voix haute** — synthèse vocale locale (Kokoro)<br>**Traduire un texte** — hors-ligne, ~200 langues (NLLB-200)<br>**Transcrire un audio / une vidéo** — texte + sous-titres (Whisper) |
-| 🎼 Bibliothèque perso | **Regrouper les albums** — rassemble les albums multi-artistes (Bandcamp) chez l'artiste majoritaire (≥20%) ou sous « Various Artists »<br>**Supprimer les doublons** — traite singles en album, pistes clonées et albums similaires (Deluxe)<br>**Regrouper les singles** — isole les albums à un seul titre<br>**Uniformiser les noms** — nettoie les noms dossiers/fichiers<br>**Transférer vers la bibliothèque** — fusionne plusieurs dossiers sources (format Artiste / Album) via Robocopy et supprime les sources après copie<br>**Catalogue de la bibliothèque** — scanne un NAS en CSV/Excel |
-| 📚 Bibliothèque municipale | **Trier des cotes** — épuration des statuts parasites ((En rayon), dates de prêt) et classement par cote (Dewey ou archive)<br>**Vérifier la disponibilité BM Lyon** — statut actuel au catalogue<br>**Récolter les CD d'artistes** — liste tous les CD trouvés |
 
 > Les outils audio/vidéo utilisent le **ffmpeg embarqué** par `imageio-ffmpeg` (aucune
 > installation système requise).
->
-> La vérification BM Lyon nécessite en plus le navigateur Playwright :
-> `uv run playwright install chromium`.
 >
 > Le **filigrane** (texte répété en mosaïque : angle, espacement, couleur, taille,
 > opacité) est **incrusté en image**, y compris dans les PDF. Le texte n'y est donc
@@ -90,8 +86,7 @@ uv run streamlit run app.py
 uv run pytest
 ```
 
-Un fichier de test par module de `tools/` (logique pure ; le matching BM Lyon est testé
-sans navigateur), plus `tests/test_pages.py` qui vérifie que **chaque page se rend sans
+Un fichier de test par module de `tools/` (logique pure), plus `tests/test_pages.py` qui vérifie que **chaque page se rend sans
 exception** (smoke-test via `streamlit.testing.v1.AppTest`).
 
 ## Structure du projet
@@ -102,7 +97,6 @@ outils_maison/
 ├── tools/              # logique pure, sans Streamlit (testable)
 │   ├── ffmpeg_utils.py #   accès au binaire ffmpeg embarqué
 │   ├── audio.py        #   normalisation FLAC, extraction, renommage par tags
-│   ├── musique.py      #   regroupement de singles
 │   ├── images.py       #   redimensionner, convertir, dédupliquer, renuméroter
 │   ├── fonds.py        #   organisation des fonds d'écran (SIFT, RANSAC, doublons, numérotation)
 │   ├── video.py        #   fusionner, découper, compresser
@@ -113,9 +107,7 @@ outils_maison/
 │   ├── data.py         #   conversions CSV / Excel / JSON
 │   ├── tts.py          #   synthèse vocale locale (Kokoro / onnxruntime)
 │   ├── traduction.py   #   traduction hors-ligne (NLLB-200 / CTranslate2)
-│   ├── transcription.py #  transcription audio/vidéo (Whisper / faster-whisper)
-│   ├── biblio.py       #   tri de cotes de bibliothèque
-│   └── bm_lyon.py      #   disponibilité au catalogue BM Lyon (scraping)
+│   └── transcription.py #  transcription audio/vidéo (Whisper / faster-whisper)
 ├── pages/              # une page Streamlit par outil
 ├── tests/              # tests pytest (logique + rendu des pages)
 ├── notebooks_archive/  # notebooks d'origine, conservés en référence

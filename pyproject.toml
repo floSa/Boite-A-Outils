@@ -19,9 +19,6 @@ dependencies = [
     # Appariement de fonds d'écran paysage/portrait (SIFT + RANSAC). OpenCV
     # seul (~60 Mo), sans torch.
     "opencv-python>=4.10",
-    # Vérification de disponibilité au catalogue BM Lyon (scraping).
-    # Le navigateur s'installe séparément :  uv run playwright install chromium
-    "playwright>=1.40",
     # Synthèse vocale locale (Kokoro, Apache-2.0) sur CPU via onnxruntime, sans
     # PyTorch. Embarque espeak-ng (via espeakng-loader) pour le français : aucune
     # installation système. Le modèle (~340 Mo) se télécharge au 1er usage.

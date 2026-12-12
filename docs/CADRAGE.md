@@ -11,9 +11,8 @@ collection d'utilitaires personnels pour manipuler fichiers, médias et catalogu
 1. **Traiter des médias en lot** (audio, images, vidéo, PDF) sans ligne de commande.
 2. **Ranger et assainir des dossiers** (noms de fichiers, doublons, rangement,
    statistiques, comparaison, arborescence → Excel), avec prévisualisation et annulation.
-3. **Gérer trois cas « catalogue » spécifiques** : tri et épuration stricte de cotes de
-   bibliothèque (suppression des mentions `(En rayon)`, statuts et dates), vérification de
-   disponibilité et récolte de CD par artiste au catalogue de la BM de Lyon.
+3. *(Les outils musique — bibliothèque perso, BM Lyon — ont déménagé dans le dépôt
+   Bibliotheque-Musicale, `outils/`.)*
 4. **Lire un texte à voix haute** en local (synthèse vocale open-source, voix et
    vitesse réglables), sans service tiers ni PyTorch.
 5. **Traduire un texte** hors-ligne (anglais → français et ~200 langues), sans
@@ -36,7 +35,8 @@ collection d'utilitaires personnels pour manipuler fichiers, médias et catalogu
 **Hors périmètre** :
 - Toute mise en ligne / multi-utilisateur / authentification (usage personnel, poste unique).
 - Persistance en base de données : l'app opère directement sur des dossiers locaux.
-- Traitement de médias « cloud » ou API tierces (hors scraping BM Lyon, ponctuel).
+- Traitement de médias « cloud » ou API tierces.
+- La musique (bibliothèque perso, BM Lyon) : dépôt Bibliotheque-Musicale.
 
 ---
 
@@ -57,8 +57,6 @@ collection d'utilitaires personnels pour manipuler fichiers, médias et catalogu
   propriétaire de la machine ; pas de contrôle d'accès ni de validation d'entrée forte.
 - **Windows comme environnement principal** : exemples de chemins et gestion des chemins
   Unicode (`np.fromfile` dans `fonds.py`) orientés Windows — reste portable pour le reste.
-- **Catalogue BM Lyon stable à court terme** : le scraping suppose une structure de page
-  donnée ; il est marqué best-effort et peut casser à tout changement du site.
 
 ---
 
@@ -115,11 +113,9 @@ et le tableau des licences dans le [README](../README.md#licences--composants).
 
 - **Logique** : un fichier de test par module métier (`tests/test_audio.py`,
   `test_images.py`, `test_pdf.py`, `test_watermark.py`, `test_files.py`, `test_data.py`,
-  `test_fonds.py`, `test_biblio.py`, `test_musique.py`, `test_catalogue.py`,
-  `test_clean_library.py`, `test_html_md.py`, `test_bm_lyon.py`, `test_tts.py`,
+  `test_fonds.py`, `test_html_md.py`, `test_tts.py`,
   `test_traduction.py`, `test_transcription.py`). Les modules à ressource externe sont
-  testés **sans cette ressource** : le matching BM Lyon **sans navigateur** (fonctions
-  pures isolées de Playwright), la synthèse vocale, la traduction et la transcription
+  testés **sans cette ressource** : la synthèse vocale, la traduction et la transcription
   **sans télécharger leur modèle** (découpage, encodage, garde-fous). Le filigrane est
   vérifié sur une image et un PDF **factices générés à la volée** (dimensions
   préservées, pixels effectivement modifiés, nombre de pages conservé).
@@ -133,5 +129,3 @@ et le tableau des licences dans le [README](../README.md#licences--composants).
 
 - Notebooks d'origine conservés dans [`notebooks_archive/`](../notebooks_archive/) :
   matière première dont l'app est la consolidation.
-- Logique de scraping BM Lyon reprise d'un projet antérieur « Musique_Tools »
-  (éprouvée sur ~900 albums), cf. docstring de [`bm_lyon.py`](../tools/bm_lyon.py).

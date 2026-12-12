@@ -80,20 +80,6 @@ sections = {
         page("traduction_traduire.py", "Traduire un texte", "🌐"),
         page("transcription_transcrire.py", "Transcrire un audio / une vidéo", "🎙️"),
     ],
-    "🎼 Bibliothèque perso": [
-        page("musique_conformite.py", "Vérifier la conformité", "🛡️"),
-        page("musique_regrouper.py", "Regrouper les albums", "🧩"),
-        page("musique_doublons.py", "Supprimer les doublons", "👯"),
-        page("musique_singles.py", "Regrouper les singles", "🎼"),
-        page("musique_nettoyer.py", "Uniformiser les noms", "🧼"),
-        page("musique_transferer.py", "Transférer vers la bibliothèque", "🚚"),
-        page("musique_catalogue.py", "Catalogue de la bibliothèque", "🎵"),
-    ],
-    "📚 Bibliothèque municipale": [
-        page("biblio_cotes.py", "Trier des cotes", "📇"),
-        page("biblio_dispo.py", "Vérifier la disponibilité BM Lyon", "📗"),
-        page("biblio_artistes.py", "Récolter les CD d'artistes", "🎧"),
-    ],
 }
 
 toutes_les_pages = [accueil] + [p for pages in sections.values() for p in pages]
