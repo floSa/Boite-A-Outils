@@ -39,6 +39,43 @@ Lancer l'application :
 uv run streamlit run app.py
 ```
 
+## Avec Docker
+
+La même image tourne sur le PC et sur un serveur (homelab) : `Dockerfile` +
+`docker-compose.yml` (service `app`, image `boite-a-outils:local`, port interne
+`8014`, utilisateur non-root uid 1000).
+
+```bash
+docker compose up -d --build                     # construit et démarre
+curl http://127.0.0.1:8014/_stcore/health        # → ok
+docker compose logs -f app                       # journaux
+docker compose down                              # arrête
+```
+
+Puis ouvrir <http://127.0.0.1:8014>.
+
+Variables (toutes facultatives, dans un fichier `.env` à la racine, jamais committé) :
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `BAO_BIND` | `127.0.0.1` | Adresse d'écoute côté hôte (`0.0.0.0` pour le réseau local) |
+| `BAO_PORT` | `8014` | Port côté hôte |
+| `BAO_DATA` | `./data` | Dossier de l'hôte monté sur `/app/data` |
+| `BAO_MEM` | `3g` | Plafond mémoire du conteneur |
+
+Le volume `/app/data` reçoit tout ce que l'appli écrit d'elle-même : modèles de
+voix, traduction et transcription (`modeles/`, réglables par `OUTILS_TTS_DIR`,
+`OUTILS_TRADUCTION_DIR`, `OUTILS_TRANSCRIPTION_DIR`) et caches (`cache/`). Hors
+Docker, rien ne change : ces variables sont absentes et les modèles restent dans
+`~/.cache/outils_maison/`.
+
+**Fichiers à traiter** : les outils travaillent sur des chemins du disque. Dans le
+conteneur, ils ne voient que les dossiers montés : déposer les fichiers dans
+`data/fichiers/` (chemin `/app/data/fichiers` dans l'appli), ou monter un autre
+dossier dans `docker-compose.yml` (ex. `- /mnt/nas/musique:/fichiers/musique`).
+Le bouton « Parcourir » n'a pas d'écran dans le conteneur : l'appli propose alors
+de saisir le chemin à la main.
+
 ## Outils
 
 Les outils **musique** (bibliothèque perso, BM Lyon) ont déménagé dans le dépôt
